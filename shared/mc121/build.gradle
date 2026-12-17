@@ -1,0 +1,33 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+sourceSets.main {
+    java.srcDirs = ['java']
+    resources.srcDirs = ['resources']
+}
+
+neoForge {
+    neoFormVersion = shared_mc121_neoform_version
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly project(':shared:mc')
+    compileOnly "org.spongepowered:mixin:${mixin_version}"
+    compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+}

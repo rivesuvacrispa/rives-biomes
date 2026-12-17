@@ -1,0 +1,152 @@
+plugins {
+    id 'base'
+    id 'idea'
+    id 'com.diffplug.spotless'
+    id 'net.neoforged.moddev' apply false
+    id 'net.neoforged.moddev.legacyforge' apply false
+    id 'fabric-loom' apply false
+}
+
+repositories {
+    mavenCentral()
+}
+
+allprojects {
+    group = property('mod_group')
+    version = property('mod_version')
+}
+
+subprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
+
+tasks.named('build') {
+    dependsOn ':shared:mc:build', ':shared:mc121:build', ':forge:build', ':neoforge:build', ':fabric:build'
+}
+
+tasks.register('buildForge') {
+    group = 'build'
+    description = 'Builds the forge 1.20.1 module'
+    dependsOn ':forge:build'
+}
+
+tasks.register('buildNeoForge') {
+    group = 'build'
+    description = 'Builds the neoForge 1.21.1 module'
+    dependsOn ':neoforge:build'
+}
+
+tasks.register('buildFabric') {
+    group = 'build'
+    description = 'Builds the fabric 1.21.1 module'
+    dependsOn ':fabric:build'
+}
+
+tasks.register('buildDist', Sync) {
+    group = 'distribution'
+    description = 'Builds forge + neoForge + fabric jars into build/dist/.'
+
+    def distPrefix = providers.gradleProperty('dist_artifact_prefix')
+    def forgeMc = providers.gradleProperty('forge_minecraft_version')
+    def neoMc = providers.gradleProperty('neoforge_minecraft_version')
+    def fabricMc = providers.gradleProperty('fabric_minecraft_version')
+
+    def forgeJar = project(':forge').tasks.named('reobfJar').flatMap { it.archiveFile }
+    def neoForgeJar = project(':neoforge').tasks.named('jar').flatMap { it.archiveFile }
+    def fabricJar = project(':fabric').tasks.named('remapJar').flatMap { it.archiveFile }
+
+    dependsOn ':forge:build', ':neoforge:build', ':fabric:build'
+
+    from(forgeJar) {
+        rename { "${distPrefix.get()}-forge-${forgeMc.get()}.jar" }
+    }
+    from(neoForgeJar) {
+        rename { "${distPrefix.get()}-neoforge-${neoMc.get()}.jar" }
+    }
+    from(fabricJar) {
+        rename { "${distPrefix.get()}-fabric-${fabricMc.get()}.jar" }
+    }
+
+    into layout.buildDirectory.dir('dist')
+}
+
+tasks.register('runForgeClient') {
+    group = 'modding'
+    description = 'Launches the Forge 1.20.1 development client'
+    dependsOn ':forge:runClient'
+}
+
+tasks.register('runForgeServer') {
+    group = 'modding'
+    description = 'Launches the Forge 1.20.1 development server'
+    dependsOn ':forge:runServer'
+}
+
+tasks.register('runNeoForgeClient') {
+    group = 'modding'
+    description = 'Launches the NeoForge 1.21.1 development client'
+    dependsOn ':neoforge:runClient'
+}
+
+tasks.register('runNeoForgeServer') {
+    group = 'modding'
+    description = 'Launches the NeoForge 1.21.1 development server'
+    dependsOn ':neoforge:runServer'
+}
+
+tasks.register('runFabricClient') {
+    group = 'modding'
+    description = 'Launches the Fabric 1.21.1 development client'
+    dependsOn ':fabric:runClient'
+}
+
+tasks.register('runFabricServer') {
+    group = 'modding'
+    description = 'Launches the Fabric 1.21.1 development server'
+    dependsOn ':fabric:runServer'
+}
+
+tasks.register('runForgeData') {
+    group = 'modding'
+    description = 'Runs Forge 1.20.1 data generation'
+    dependsOn ':forge:runData'
+}
+
+tasks.register('runNeoForgeData') {
+    group = 'modding'
+    description = 'Runs NeoForge 1.21.1 data generation'
+    dependsOn ':neoforge:runData'
+}
+
+tasks.register('runFabricData') {
+    group = 'modding'
+    description = 'Runs Fabric 1.21.1 data generation'
+    dependsOn ':fabric:runDatagen'
+}
+
+tasks.register('runData') {
+    group = 'modding'
+    description = 'Runs data generation for Forge 1.20.1, NeoForge 1.21.1, and Fabric 1.21.1'
+    dependsOn ':forge:runData', ':neoforge:runData', ':fabric:runDatagen'
+}
+
+spotless {
+    java {
+        target 'shared/**/*.java', 'forge/src/**/*.java', 'neoforge/src/**/*.java', 'fabric/src/**/*.java'
+        removeUnusedImports()
+        importOrder('', 'javax|java', '\\#')
+        eclipse().configFile(file('config/spotless/eclipse-formatter.xml'))
+        trimTrailingWhitespace()
+        endWithNewline()
+        toggleOffOn()
+    }
+}

@@ -1,0 +1,158 @@
+plugins {
+    id 'java-library'
+    id 'fabric-loom'
+}
+
+base {
+    archivesName = "${mod_id}-fabric-${fabric_minecraft_version}"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+loom {
+    mixin {
+        defaultRefmapName = "${mod_id}.refmap.json"
+    }
+
+    runs {
+        client {
+            client()
+            runDir 'run/client'
+            ideConfigGenerated true
+        }
+        server {
+            server()
+            runDir 'run/server'
+            ideConfigGenerated true
+        }
+    }
+}
+
+fabricApi {
+    configureDataGeneration {
+        outputDirectory = file('src/generated/resources')
+        modId = mod_id
+    }
+}
+
+loom {
+    runs {
+        datagen {
+            runDir 'run/datagen'
+        }
+    }
+}
+
+// WorldEdit's Fabric initializer starts a non-daemon Timer thread that keeps the datagen JVM from exiting.
+tasks.named('runDatagen', JavaExec).configure {
+    classpath = classpath.filter { !it.name.toLowerCase().contains('worldedit') }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'MinecraftForge'
+        url = 'https://maven.minecraftforge.net/'
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'BlameJared'
+                url = 'https://maven.blamejared.com/'
+            }
+        }
+        filter {
+            includeGroup 'mezz.jei'
+        }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${fabric_minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    compileOnly project(':shared:mc')
+    compileOnly project(':shared:mc121')
+
+    modCompileOnly "com.github.glitchfiend:TerraBlender-fabric:${fabric_minecraft_version}-${fabric_terrablender_version}"
+
+    // dev only mods (isolated from remapJar and runtimeElements)
+    modLocalRuntime "mezz.jei:jei-${fabric_minecraft_version}-fabric:${fabric_jei_version}"
+    modLocalRuntime "maven.modrinth:jade:${fabric_jade_version}"
+    modLocalRuntime "maven.modrinth:worldedit:${fabric_worldedit_version}"
+}
+
+tasks.named('compileJava', JavaCompile) {
+    source(rootProject.file('shared/mc/java'))
+    source(rootProject.file('shared/mc121/java'))
+}
+
+tasks.named('sourcesJar', Jar) {
+    from(rootProject.file('shared/mc/java'))
+    from(rootProject.file('shared/mc/resources'))
+    from(rootProject.file('shared/mc121/java'))
+    from(rootProject.file('shared/mc121/resources')) {
+        exclude '**/.gitkeep'
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    from(rootProject.file('shared/mc/resources'))
+    from(rootProject.file('shared/mc121/resources'))
+    exclude '.cache/**'
+    exclude '**/.gitkeep'
+
+    def replaceProperties = [
+            mod_id               : mod_id,
+            mod_name             : mod_name,
+            mod_version          : mod_version,
+            mod_description      : mod_description,
+            mod_authors          : mod_authors,
+            mod_license          : mod_license,
+            fabric_loader_version: fabric_loader_version,
+            minecraft_version    : fabric_minecraft_version
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['fabric.mod.json', '*.mixins.json']) {
+        expand replaceProperties
+    }
+}
+
+tasks.named('jar', Jar) {
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_id,
+                'Specification-Vendor'  : mod_authors,
+                'Specification-Version' : '1',
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.version,
+                'Implementation-Vendor' : mod_authors
+        ])
+    }
+}
