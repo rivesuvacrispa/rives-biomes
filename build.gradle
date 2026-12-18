@@ -59,6 +59,7 @@ tasks.register('buildDist', Sync) {
     def forgeMc = providers.gradleProperty('forge_minecraft_version')
     def neoMc = providers.gradleProperty('neoforge_minecraft_version')
     def fabricMc = providers.gradleProperty('fabric_minecraft_version')
+    def modVer = providers.gradleProperty('mod_version')
 
     def forgeJar = project(':forge').tasks.named('reobfJar').flatMap { it.archiveFile }
     def neoForgeJar = project(':neoforge').tasks.named('jar').flatMap { it.archiveFile }
@@ -67,13 +68,13 @@ tasks.register('buildDist', Sync) {
     dependsOn ':forge:build', ':neoforge:build', ':fabric:build'
 
     from(forgeJar) {
-        rename { "${distPrefix.get()}-forge-${forgeMc.get()}.jar" }
+        rename { "${distPrefix.get()}-forge-${forgeMc.get()}-${modVer.get()}-vplus.jar" }
     }
     from(neoForgeJar) {
-        rename { "${distPrefix.get()}-neoforge-${neoMc.get()}.jar" }
+        rename { "${distPrefix.get()}-neoforge-${neoMc.get()}-${modVer.get()}-vplus.jar" }
     }
     from(fabricJar) {
-        rename { "${distPrefix.get()}-fabric-${fabricMc.get()}.jar" }
+        rename { "${distPrefix.get()}-fabric-${fabricMc.get()}-${modVer.get()}-vplus.jar" }
     }
 
     into layout.buildDirectory.dir('dist')
