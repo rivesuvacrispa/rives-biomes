@@ -11,8 +11,6 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.AddPackFindersEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
@@ -33,33 +31,14 @@ public final class RivesUndergroundBiomesForge
 
         IEventBus modBus = context.getModEventBus();
         modBus.addListener(RivesUndergroundBiomesForge::register);
-        modBus.addListener(ModEntities::createAttributes);
-        modBus.addListener(ModEntities::registerSpawnPlacements);
         modBus.addListener(RivesUndergroundBiomesForge::addBuiltinPacks);
         modBus.addListener((FMLCommonSetupEvent event) -> Conversions.build());
     }
 
     private static void register(RegisterEvent event)
     {
-        event.register(Registries.BLOCK, helper -> ModBlocks.registerBlocks(helper::register));
-        event.register(Registries.ENTITY_TYPE, ModEntities::registerTypes);
-        event.register(Registries.ITEM, helper ->
-        {
-            ModBlocks.registerItems(helper::register);
-            ModEntities.registerSpawnEggs(helper);
-        });
-        event.register(Registries.BLOCK_ENTITY_TYPE, helper -> ModBlockEntities.register(helper::register));
         event.register(Registries.FEATURE, ModFeatures::registerFeatures);
         event.register(Registries.STRUCTURE_PROCESSOR, ModFeatures::registerProcessors);
-        event.register(
-                Registries.CREATIVE_MODE_TAB,
-                helper -> helper.register(
-                        ModIds.id("main"),
-                        CreativeModeTab.builder()
-                                .title(Component.translatable("itemGroup." + ModConstants.MOD_ID))
-                                .icon(() -> new ItemStack(ModBlocks.GLOWSHROOM))
-                                .displayItems((params, output) -> ModBlocks.ALL_ITEMS.forEach(output::accept))
-                                .build()));
     }
 
     // Built in resource packs to make other cave mods overwrite ours

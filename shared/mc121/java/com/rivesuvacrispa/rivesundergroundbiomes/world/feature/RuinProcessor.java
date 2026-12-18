@@ -3,7 +3,6 @@ package com.rivesuvacrispa.rivesundergroundbiomes.world.feature;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.rivesuvacrispa.rivesundergroundbiomes.ModBlocks;
 import com.rivesuvacrispa.rivesundergroundbiomes.ModFeatures;
 import com.rivesuvacrispa.rivesundergroundbiomes.block.ModBlockTags;
 import net.minecraft.core.BlockPos;
@@ -48,7 +47,7 @@ public class RuinProcessor extends StructureProcessor
     {
         BlockState state = current.state();
         RandomSource random = settings.getRandom(current.pos());
-        if (state.is(ModBlockTags.PEARLSTONE_MASONRY) && random.nextFloat() < decay)
+        if (state.is(ModBlockTags.PRISMARINE_MASONRY) && random.nextFloat() < decay)
         {
             BlockState broken = state.isCollisionShapeFullBlock(level, current.pos())
                     ? decayedBlock(random)
@@ -66,7 +65,7 @@ public class RuinProcessor extends StructureProcessor
         {
             case 0 -> Blocks.MOSS_BLOCK.defaultBlockState();
             case 1 -> Blocks.MOSSY_COBBLESTONE.defaultBlockState();
-            case 2 -> ModBlocks.PEARLSTONE.defaultBlockState();
+            case 2 -> Blocks.PRISMARINE.defaultBlockState();
             default -> Blocks.WATER.defaultBlockState();
         };
     }

@@ -35,7 +35,6 @@ mixin {
 
 legacyForge {
     version = "${forge_minecraft_version}-${forge_version}"
-    accessTransformers.from(file('src/main/resources/META-INF/accesstransformer.cfg'))
 
     runs {
         configureEach {

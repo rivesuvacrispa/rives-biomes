@@ -1,6 +1,6 @@
 package com.rivesuvacrispa.rivesundergroundbiomes.world.feature;
 
-import com.rivesuvacrispa.rivesundergroundbiomes.ModBlocks;
+import net.minecraft.world.entity.EntityType;
 import com.rivesuvacrispa.rivesundergroundbiomes.util.McCompat;
 import com.rivesuvacrispa.rivesundergroundbiomes.util.ModIds;
 import net.minecraft.core.BlockPos;
@@ -97,13 +97,13 @@ public class SpiderNestFeature extends Feature<NoneFeatureConfiguration>
         Carving.set(level, floor, Blocks.SPAWNER.defaultBlockState());
         if (level.getBlockEntity(floor) instanceof SpawnerBlockEntity spawner)
         {
-            spawner.setEntityId(McCompat.get().jungleSpiderType(), random);
+            spawner.setEntityId(EntityType.CAVE_SPIDER, random);
         }
         Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(random);
         BlockPos chest = floor.relative(side);
         if (Carving.canOverwrite(level.getBlockState(chest)) && !level.isEmptyBlock(chest.below()))
         {
-            Carving.set(level, chest, ModBlocks.SPIDER_CHEST.defaultBlockState().setValue(ChestBlock.FACING, side));
+            Carving.set(level, chest, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, side));
             McCompat.get().setLootTable(level, random, chest, LOOT);
         }
     }

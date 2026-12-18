@@ -2,7 +2,6 @@ package com.rivesuvacrispa.rivesundergroundbiomes.world.feature;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.rivesuvacrispa.rivesundergroundbiomes.block.BiomeChestBlockEntity;
 import com.rivesuvacrispa.rivesundergroundbiomes.util.McCompat;
 import com.rivesuvacrispa.rivesundergroundbiomes.util.ModIds;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.Zone;
@@ -31,7 +30,6 @@ public class AncientRuinFeature extends TemplateFeature<AncientRuinFeature.Confi
     public record Config(
             List<ResourceLocation> templates,
             ResourceLocation chests,
-            ResourceLocation hiddenChests,
             boolean buried, // should this be sealed in rock or stand on the cave floor
             int spacingChunks)
             implements
@@ -40,16 +38,13 @@ public class AncientRuinFeature extends TemplateFeature<AncientRuinFeature.Confi
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 ResourceLocation.CODEC.listOf().fieldOf("templates").forGetter(Config::templates),
                 ResourceLocation.CODEC.fieldOf("chests").forGetter(Config::chests),
-                ResourceLocation.CODEC.fieldOf("hidden_chests").forGetter(Config::hiddenChests),
                 Codec.BOOL.fieldOf("buried").forGetter(Config::buried),
                 Codec.intRange(0, 16).fieldOf("spacing").forGetter(Config::spacingChunks))
                 .apply(instance, Config::new));
     }
 
     public static final ResourceLocation LIBRARY = ModIds.id("chests/ancient_library");
-    public static final ResourceLocation LIBRARY_HIDDEN = ModIds.id("chests/ancient_library_hidden");
     public static final ResourceLocation OBSERVATORY = ModIds.id("chests/ancient_observatory");
-    public static final ResourceLocation OBSERVATORY_HIDDEN = ModIds.id("chests/ancient_observatory_hidden");
 
     private static final int TRIES = 48;
     // the trying chunk looks for a spot this far into its neighbors too
@@ -96,11 +91,7 @@ public class AncientRuinFeature extends TemplateFeature<AncientRuinFeature.Confi
                 continue;
 
             place(level, template, settings, start, random);
-            fillContainers(
-                    level,
-                    box,
-                    random,
-                    entity -> entity instanceof BiomeChestBlockEntity ? config.hiddenChests() : config.chests());
+            fillContainers(level, box, random, entity -> config.chests());
             return true;
         }
         return false;

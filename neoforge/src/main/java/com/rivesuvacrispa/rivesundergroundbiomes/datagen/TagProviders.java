@@ -1,11 +1,7 @@
 package com.rivesuvacrispa.rivesundergroundbiomes.datagen;
 
-import com.rivesuvacrispa.rivesundergroundbiomes.ModBlocks;
-import com.rivesuvacrispa.rivesundergroundbiomes.ModEntities;
 import com.rivesuvacrispa.rivesundergroundbiomes.RivesUndergroundBiomes;
-import com.rivesuvacrispa.rivesundergroundbiomes.block.Host;
 import com.rivesuvacrispa.rivesundergroundbiomes.block.ModBlockTags;
-import com.rivesuvacrispa.rivesundergroundbiomes.block.OreKind;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.ModBiomeTags;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.ModStructureTags;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.Zone;
@@ -56,65 +52,19 @@ public final class TagProviders
         @Override
         protected void addTags(HolderLookup.Provider registries)
         {
-            IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> pickaxe = tag(BlockTags.MINEABLE_WITH_PICKAXE);
-            IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> shovel = tag(BlockTags.MINEABLE_WITH_SHOVEL);
-            IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> ores = tag(c(Registries.BLOCK, "ores"));
-            // hosts count as base stone for moss, sculk and dripstone checks
-            ModBlocks.newHosts().forEach(host ->
-            {
-                pickaxe.add(host);
-                tag(BlockTags.BASE_STONE_OVERWORLD).add(host);
-            });
-            for (Host host : Host.VALUES)
-            {
-                for (OreKind kind : OreKind.VALUES)
-                {
-                    Block ore = ModBlocks.ore(host, kind);
-                    // mud ores dig like mud
-                    // tool tiers and Fortune work the same with a shovel
-                    (host == Host.MUD ? shovel : pickaxe).add(ore);
-                    ores.add(ore);
-                    tag(kind.blockTag).add(ore);
-                    tag(c(Registries.BLOCK, kind.id + "_ores")).add(ore);
-                    if (kind.toolTier != null)
-                        tag(kind.toolTier).add(ore);
-                }
-            }
-            pickaxe.add(ModBlocks.ICICLE, ModBlocks.POINTED_SANDSTONE);
-            shovel.add(ModBlocks.POINTED_MUD, ModBlocks.QUICKSAND);
-            pickaxe.add(ModBlocks.THIN_ICE);
-            ModBlocks.permafrostBricks().forEach(pickaxe::add);
-            ModBlocks.pearlstoneBricks().forEach(pickaxe::add);
-            pickaxe.add(ModBlocks.DESERT_CHEST, ModBlocks.FROST_CHEST, ModBlocks.PRISMARINE_CHEST);
-            pickaxe.add(ModBlocks.BUDDING_PRISMARINE, ModBlocks.PRISMARINE_CRYSTAL_ORE);
-            ModBlocks.prismarineBuds().forEach(pickaxe::add);
-            ores.add(ModBlocks.PRISMARINE_CRYSTAL_ORE);
-            tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.PRISMARINE_CRYSTAL_ORE);
-            tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.JUNGLE_CHEST, ModBlocks.SPIDER_CHEST);
-            ModBlocks.chests().forEach(chest ->
-            {
-                tag(BlockTags.FEATURES_CANNOT_REPLACE).add(chest);
-                tag(BlockTags.GUARDED_BY_PIGLINS).add(chest);
-            });
-            tag(BlockTags.STONE_BRICKS).add(ModBlocks.PERMAFROST_BRICKS);
-            tag(BlockTags.STAIRS).add(ModBlocks.PERMAFROST_BRICK_STAIRS);
-            tag(BlockTags.SLABS).add(ModBlocks.PERMAFROST_BRICK_SLAB);
-            tag(BlockTags.WALLS).add(ModBlocks.PERMAFROST_BRICK_WALL);
-            tag(BlockTags.STONE_BRICKS).add(ModBlocks.PEARLSTONE_BRICKS, ModBlocks.CHISELED_PEARLSTONE);
-            tag(BlockTags.STAIRS).add(ModBlocks.PEARLSTONE_BRICK_STAIRS);
-            tag(BlockTags.SLABS).add(ModBlocks.PEARLSTONE_BRICK_SLAB);
-            tag(BlockTags.WALLS).add(ModBlocks.PEARLSTONE_BRICK_WALL);
-            tag(BlockTags.STAIRS).add(ModBlocks.SMOOTH_PEARLSTONE_STAIRS);
-            tag(BlockTags.SLABS).add(ModBlocks.SMOOTH_PEARLSTONE_SLAB);
-            tag(BlockTags.WALLS).add(ModBlocks.SMOOTH_PEARLSTONE_WALL);
-            IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> bare = tag(ModBlockTags.REEF_BARE)
-                    .addTag(BlockTags.BASE_STONE_OVERWORLD);
-            for (OreKind kind : OreKind.VALUES)
-                bare.addTag(kind.blockTag);
-            bare.add(ModBlocks.PRISMARINE_CRYSTAL_ORE);
-            IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> structure = tag(ModBlockTags.REEF_STRUCTURE)
-                    .add(ModBlocks.PRISMARINE_CHEST)
+            tag(ModBlockTags.REEF_BARE)
+                    .addTag(BlockTags.BASE_STONE_OVERWORLD)
+                    .addTag(BlockTags.COAL_ORES)
+                    .addTag(BlockTags.COPPER_ORES)
+                    .addTag(BlockTags.DIAMOND_ORES)
+                    .addTag(BlockTags.EMERALD_ORES)
+                    .addTag(BlockTags.GOLD_ORES)
+                    .addTag(BlockTags.IRON_ORES)
+                    .addTag(BlockTags.LAPIS_ORES)
+                    .addTag(BlockTags.REDSTONE_ORES);
+            tag(ModBlockTags.REEF_STRUCTURE)
                     .add(
+                            net.minecraft.world.level.block.Blocks.CHEST,
                             net.minecraft.world.level.block.Blocks.COPPER_BLOCK,
                             net.minecraft.world.level.block.Blocks.CUT_COPPER,
                             net.minecraft.world.level.block.Blocks.CUT_COPPER_STAIRS,
@@ -165,78 +115,17 @@ public final class TagProviders
                             net.minecraft.world.level.block.Blocks.EMERALD_BLOCK,
                             net.minecraft.world.level.block.Blocks.LAPIS_BLOCK,
                             net.minecraft.world.level.block.Blocks.WET_SPONGE,
-                            net.minecraft.world.level.block.Blocks.SEA_LANTERN)
-                    .add(ModBlocks.BUDDING_PRISMARINE);
-            ModBlocks.prismarineBuds().forEach(structure::add);
-            ModBlocks.pearlstoneBricks().forEach(structure::add);
-            IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> masonry = tag(ModBlockTags.PEARLSTONE_MASONRY);
-            ModBlocks.pearlstoneBricks().forEach(masonry::add);
-            tag(BlockTags.ICE).add(ModBlocks.THIN_ICE);
-            shovel.add(ModBlocks.PEARL_SAND);
-            tag(BlockTags.SAND).add(ModBlocks.PEARL_SAND);
+                            net.minecraft.world.level.block.Blocks.SEA_LANTERN);
+            tag(ModBlockTags.PRISMARINE_MASONRY)
+                    .add(
+                            net.minecraft.world.level.block.Blocks.PRISMARINE_BRICKS,
+                            net.minecraft.world.level.block.Blocks.PRISMARINE_BRICK_STAIRS,
+                            net.minecraft.world.level.block.Blocks.PRISMARINE_BRICK_SLAB,
+                            net.minecraft.world.level.block.Blocks.DARK_PRISMARINE);
             tag(ModBlockTags.ROOT_PIERCEABLE)
                     .addTag(BlockTags.BASE_STONE_OVERWORLD)
                     .addTag(BlockTags.DIRT)
                     .add(net.minecraft.world.level.block.Blocks.GRAVEL, net.minecraft.world.level.block.Blocks.CLAY);
-            IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> speleothems = tag(ModBlockTags.SPELEOTHEMS)
-                    .add(net.minecraft.world.level.block.Blocks.POINTED_DRIPSTONE);
-            ModBlocks.speleothems().forEach(speleothems::add);
-            tag(ModBlockTags.ANTHILL_PLACEABLE)
-                    .addTag(BlockTags.SAND)
-                    .add(
-                            net.minecraft.world.level.block.Blocks.SANDSTONE,
-                            net.minecraft.world.level.block.Blocks.RED_SANDSTONE,
-                            ModBlocks.SANDSLATE);
-        }
-    }
-
-    public static class Items extends ItemTagsProvider
-    {
-        public Items(
-                PackOutput output,
-                CompletableFuture<HolderLookup.Provider> registries,
-                CompletableFuture<TagLookup<Block>> blockTags,
-                ExistingFileHelper files)
-        {
-            super(output, registries, blockTags, RivesUndergroundBiomes.MOD_ID, files);
-        }
-
-        @Override
-        protected void addTags(HolderLookup.Provider registries)
-        {
-            copy(c(Registries.BLOCK, "ores"), c(Registries.ITEM, "ores"));
-            for (OreKind kind : OreKind.VALUES)
-            {
-                copy(kind.blockTag, kind.itemTag);
-                copy(c(Registries.BLOCK, kind.id + "_ores"), c(Registries.ITEM, kind.id + "_ores"));
-            }
-            copy(BlockTags.STONE_BRICKS, ItemTags.STONE_BRICKS);
-            copy(BlockTags.STAIRS, ItemTags.STAIRS);
-            copy(BlockTags.SLABS, ItemTags.SLABS);
-            copy(BlockTags.WALLS, ItemTags.WALLS);
-            // hosts count as cobblestone for stone tools and furnaces like cobbled deepslate
-            ModBlocks.newHosts().forEach(host ->
-            {
-                tag(ItemTags.STONE_TOOL_MATERIALS).add(host.asItem());
-                tag(ItemTags.STONE_CRAFTING_MATERIALS).add(host.asItem());
-            });
-        }
-    }
-
-    public static class EntityTypes extends EntityTypeTagsProvider
-    {
-        public EntityTypes(
-                PackOutput output, CompletableFuture<HolderLookup.Provider> registries, ExistingFileHelper files)
-        {
-            super(output, registries, RivesUndergroundBiomes.MOD_ID, files);
-        }
-
-        @Override
-        protected void addTags(HolderLookup.Provider registries)
-        {
-            tag(EntityTypeTags.SKELETONS).add(ModEntities.MUMMY_SKELETON);
-            tag(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES).add(ModEntities.FROZEN);
-            tag(EntityTypeTags.POWDER_SNOW_WALKABLE_MOBS).add(ModEntities.FROZEN);
         }
     }
 

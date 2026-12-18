@@ -13,9 +13,6 @@
     "main": [
       "com.rivesuvacrispa.rivesundergroundbiomes.RivesUndergroundBiomesFabric"
     ],
-    "client": [
-      "com.rivesuvacrispa.rivesundergroundbiomes.client.RivesUndergroundBiomesClient"
-    ],
     "fabric-datagen": [
       "com.rivesuvacrispa.rivesundergroundbiomes.datagen.RubDataGenerator"
     ]
@@ -28,8 +25,5 @@
     "fabric-api": "*",
     "minecraft": "~${minecraft_version}",
     "java": ">=21"
-  },
-  "suggests": {
-    "create": "*"
   }
 }

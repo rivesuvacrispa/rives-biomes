@@ -1,6 +1,5 @@
 package com.rivesuvacrispa.rivesundergroundbiomes.datagen;
 
-import com.rivesuvacrispa.rivesundergroundbiomes.ModEntities;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.Zone;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -36,7 +35,7 @@ public final class BiomeProvider
 
     private static Biome undergroundDesert(BootstapContext<Biome> context)
     {
-        MobSpawnSettings.Builder spawns = spawns(EntityType.HUSK, ModEntities.MUMMY_SKELETON, EntityType.SPIDER);
+        MobSpawnSettings.Builder spawns = spawns(EntityType.HUSK, EntityType.SKELETON, EntityType.SPIDER);
         BiomeGenerationSettings.Builder generation = generation(context);
         BiomeDefaultFeatures.addFossilDecoration(generation);
         globalOverworldGeneration(generation);
@@ -57,9 +56,8 @@ public final class BiomeProvider
 
     private static Biome undergroundJungle(BootstapContext<Biome> context)
     {
-        MobSpawnSettings.Builder spawns = spawns(EntityType.ZOMBIE, EntityType.SKELETON, ModEntities.JUNGLE_SPIDER);
+        MobSpawnSettings.Builder spawns = spawns(EntityType.ZOMBIE, EntityType.SKELETON, EntityType.SPIDER);
         spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(EntityType.ZOMBIE_VILLAGER, 5, 1, 1));
-        spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ModEntities.JUNGLE_SLIME, 50, 1, 3));
         BiomeGenerationSettings.Builder generation = generation(context);
         globalOverworldGeneration(generation);
         BiomeDefaultFeatures.addDefaultOres(generation);
@@ -79,7 +77,7 @@ public final class BiomeProvider
 
     private static Biome iceCaves(BootstapContext<Biome> context)
     {
-        MobSpawnSettings.Builder spawns = spawns(ModEntities.FROZEN, EntityType.STRAY, EntityType.SPIDER);
+        MobSpawnSettings.Builder spawns = spawns(EntityType.ZOMBIE, EntityType.STRAY, EntityType.SPIDER);
         BiomeGenerationSettings.Builder generation = generation(context);
         globalOverworldGeneration(generation);
         BiomeDefaultFeatures.addDefaultOres(generation);

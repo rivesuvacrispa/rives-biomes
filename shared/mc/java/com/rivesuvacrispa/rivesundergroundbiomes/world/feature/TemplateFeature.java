@@ -127,7 +127,7 @@ abstract class TemplateFeature<C extends FeatureConfiguration> extends Feature<C
     {
         BlockState column = level.getBlockState(end);
         // an end broken by the ruin decay grows nothing
-        if (!column.is(ModBlockTags.PEARLSTONE_MASONRY))
+        if (!column.is(ModBlockTags.PRISMARINE_MASONRY))
             return;
         BlockPos.MutableBlockPos pos = end.mutable().move(0, step, 0);
         for (int i = 0; i < max && isOpen(level.getBlockState(pos)); i++)

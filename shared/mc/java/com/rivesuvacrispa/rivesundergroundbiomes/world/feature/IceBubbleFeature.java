@@ -1,6 +1,5 @@
 package com.rivesuvacrispa.rivesundergroundbiomes.world.feature;
 
-import com.rivesuvacrispa.rivesundergroundbiomes.ModBlocks;
 import com.rivesuvacrispa.rivesundergroundbiomes.util.ModIds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -63,7 +62,7 @@ public class IceBubbleFeature extends Feature<NoneFeatureConfiguration>
                         continue;
                     if (d > radius - SHELL)
                     {
-                        Carving.set(level, pos, ModBlocks.THIN_ICE.defaultBlockState());
+                        Carving.set(level, pos, Blocks.ICE.defaultBlockState());
                     }
                     else
                     {

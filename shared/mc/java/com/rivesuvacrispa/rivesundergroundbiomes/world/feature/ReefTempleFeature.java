@@ -2,7 +2,7 @@ package com.rivesuvacrispa.rivesundergroundbiomes.world.feature;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.rivesuvacrispa.rivesundergroundbiomes.ModBlocks;
+import net.minecraft.world.level.block.Blocks;
 import com.rivesuvacrispa.rivesundergroundbiomes.block.ModBlockTags;
 import com.rivesuvacrispa.rivesundergroundbiomes.util.McCompat;
 import net.minecraft.core.BlockPos;
@@ -86,7 +86,7 @@ public class ReefTempleFeature extends TemplateFeature<ReefTempleFeature.Config>
                 continue;
 
             BoundingBox box = place(level, template, settings, start, random);
-            for (StructureBlockInfo column : template.filterBlocks(start, settings, ModBlocks.PEARLSTONE_PILLAR))
+            for (StructureBlockInfo column : template.filterBlocks(start, settings, Blocks.DARK_PRISMARINE))
             {
                 if (column.pos().getY() == box.minY())
                     extendColumn(level, column.pos(), -1, MAX_COLUMN);

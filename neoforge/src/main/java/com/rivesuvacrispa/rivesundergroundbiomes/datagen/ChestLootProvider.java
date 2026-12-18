@@ -126,25 +126,6 @@ public class ChestLootProvider implements LootTableSubProvider
                                                 .fromOptions(enchantments.getOrThrow(
                                                         EnchantmentTags.IN_ENCHANTING_TABLE))))));
         exporter.accept(
-                AncientRuinFeature.LIBRARY_HIDDEN,
-                LootTable.lootTable()
-                        .withPool(LootPool.lootPool()
-                                .setRolls(UniformGenerator.between(3, 6))
-                                .add(item(Items.GOLD_INGOT, 2, 6, 14))
-                                .add(item(Items.EMERALD, 2, 5, 10))
-                                .add(item(Items.LAPIS_LAZULI, 4, 10, 10))
-                                .add(item(Items.EXPERIENCE_BOTTLE, 2, 6, 10))
-                                .add(item(Items.DIAMOND, 1, 3, 6))
-                                .add(item(Items.GOLDEN_APPLE, 1, 1, 5))
-                                .add(item(Items.NAME_TAG, 1, 1, 4)))
-                        .withPool(LootPool.lootPool()
-                                .setRolls(UniformGenerator.between(1, 2))
-                                .add(LootItem.lootTableItem(Items.BOOK)
-                                        .setWeight(12)
-                                        .apply(EnchantWithLevelsFunction.enchantWithLevels(
-                                                registries, UniformGenerator.between(30, 39))))
-                                .add(item(Items.ENCHANTED_GOLDEN_APPLE, 1, 1, 1))));
-        exporter.accept(
                 AncientRuinFeature.OBSERVATORY,
                 LootTable.lootTable()
                         .withPool(LootPool.lootPool()
@@ -159,27 +140,6 @@ public class ChestLootProvider implements LootTableSubProvider
                                 .add(item(Items.CLOCK, 1, 1, 4))
                                 .add(item(Items.COMPASS, 1, 1, 4))
                                 .add(item(Items.MAP, 1, 1, 4))));
-        exporter.accept(
-                AncientRuinFeature.OBSERVATORY_HIDDEN,
-                LootTable.lootTable()
-                        .withPool(LootPool.lootPool()
-                                .setRolls(UniformGenerator.between(3, 6))
-                                .add(item(Items.AMETHYST_SHARD, 4, 10, 14))
-                                .add(item(Items.GOLD_INGOT, 2, 6, 12))
-                                .add(item(Items.EMERALD, 2, 5, 10))
-                                .add(item(Items.EXPERIENCE_BOTTLE, 2, 5, 8))
-                                .add(item(Items.ENDER_PEARL, 1, 3, 6))
-                                .add(item(Items.DIAMOND, 1, 3, 6))
-                                .add(item(Items.SPYGLASS, 1, 1, 4)))
-                        .withPool(LootPool.lootPool()
-                                .setRolls(UniformGenerator.between(1, 2))
-                                .add(LootItem.lootTableItem(Items.BOOK)
-                                        .setWeight(10)
-                                        .apply(EnchantWithLevelsFunction.enchantWithLevels(
-                                                registries, UniformGenerator.between(20, 39))))
-                                .add(item(Items.GOLDEN_APPLE, 1, 2, 6))
-                                .add(item(Items.RECOVERY_COMPASS, 1, 1, 3))
-                                .add(item(Items.ENCHANTED_GOLDEN_APPLE, 1, 1, 1))));
         exporter.accept(DungeonFeature.ICE_LOOT, copy(BuiltInLootTables.SIMPLE_DUNGEON));
         exporter.accept(DungeonFeature.JUNGLE_LOOT, copy(BuiltInLootTables.SIMPLE_DUNGEON));
         exporter.accept(DungeonFeature.DESERT_LOOT, copy(BuiltInLootTables.SIMPLE_DUNGEON));

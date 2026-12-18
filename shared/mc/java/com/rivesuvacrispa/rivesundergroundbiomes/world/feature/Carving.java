@@ -1,6 +1,5 @@
 package com.rivesuvacrispa.rivesundergroundbiomes.world.feature;
 
-import com.rivesuvacrispa.rivesundergroundbiomes.ModBlocks;
 import com.rivesuvacrispa.rivesundergroundbiomes.util.McCompat;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.Conversions;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.Zone;
@@ -127,7 +126,7 @@ final class Carving
         set(
                 level,
                 pos,
-                ModBlocks.PRISMARINE_CHEST
+                Blocks.CHEST
                         .defaultBlockState()
                         .setValue(ChestBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random))
                         .setValue(ChestBlock.WATERLOGGED, true));

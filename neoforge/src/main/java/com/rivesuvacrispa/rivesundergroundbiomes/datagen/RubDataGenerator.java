@@ -40,17 +40,11 @@ public final class RubDataGenerator
                         output, event.getLookupProvider(), worldgen, Set.of(RivesUndergroundBiomes.MOD_ID)));
         CompletableFuture<HolderLookup.Provider> registries = worldgenProvider.getRegistryProvider();
 
-        generator.addProvider(client, new ModelProvider(output));
         generator.addProvider(server, new LootTables(output, registries));
-        TagProviders.Blocks blockTags = generator.addProvider(server,
-                new TagProviders.Blocks(output, registries, files));
-        generator.addProvider(server, new TagProviders.Items(output, registries, blockTags.contentsGetter(), files));
+        generator.addProvider(server, new TagProviders.Blocks(output, registries, files));
         generator.addProvider(server, new TagProviders.Biomes(output, registries, files));
-        generator.addProvider(server, new TagProviders.EntityTypes(output, registries, files));
         generator.addProvider(server, new TagProviders.Structures(output, registries, files));
-        generator.addProvider(server, new RecipeProvider(output, registries));
         generator.addProvider(client, new LangProvider(output));
-        generator.addProvider(server, new CreateCrushingProvider(output));
     }
 
     private static class LootTables extends LootTableProvider
@@ -60,10 +54,7 @@ public final class RubDataGenerator
             super(
                     output,
                     Set.of(),
-                    List.of(
-                            new SubProviderEntry(LootProvider::new, LootContextParamSets.BLOCK),
-                            new SubProviderEntry(EntityLootProvider::new, LootContextParamSets.ENTITY),
-                            new SubProviderEntry(ChestLootProvider::new, LootContextParamSets.CHEST)),
+                    List.of(new SubProviderEntry(ChestLootProvider::new, LootContextParamSets.CHEST)),
                     registries);
         }
 

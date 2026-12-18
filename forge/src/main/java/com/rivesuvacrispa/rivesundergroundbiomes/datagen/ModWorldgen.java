@@ -1,22 +1,16 @@
 package com.rivesuvacrispa.rivesundergroundbiomes.datagen;
 
-import com.rivesuvacrispa.rivesundergroundbiomes.ModBlocks;
-import com.rivesuvacrispa.rivesundergroundbiomes.ModEntities;
 import com.rivesuvacrispa.rivesundergroundbiomes.ModFeatures;
-import com.rivesuvacrispa.rivesundergroundbiomes.block.Host;
 import com.rivesuvacrispa.rivesundergroundbiomes.block.ModBlockTags;
-import com.rivesuvacrispa.rivesundergroundbiomes.block.OreKind;
 import com.rivesuvacrispa.rivesundergroundbiomes.util.ModIds;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.Zone;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.AncientRuinFeature;
-import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.AttachedBlockFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.DungeonFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.NoiseNetFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.ReefCarpetFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.ReefShrineFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.ReefTempleFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.RockFormationFeature;
-import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.SpeleothemFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.SunkenSubmarineFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.SupportedBlobFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.UnderwaterGardenFeature;
@@ -94,20 +88,16 @@ public final class ModWorldgen
     static final String ICE_FOSSIL_DIAMONDS = "ice_fossil_diamonds";
     static final String PACKED_ICE_POCKET = "packed_ice_pocket";
     static final String BLUE_ICE_POCKET = "blue_ice_pocket";
-    static final String ICICLES = "icicles";
-    static final String FROST_CRYSTALS = "frost_crystals";
     static final String SNOW_PATCH = "snow_patch";
     static final String ICE_DUNGEON = "ice_dungeon";
     static final String ICE_BUBBLE = "ice_bubble";
     // Underground Jungle
     static final String GIANT_HIVE = "giant_hive";
     static final String SPIDER_NEST = "spider_nest";
-    static final String MUD_SPELEOTHEMS = "mud_speleothems";
     static final String MUD_POOL = "mud_pool";
     static final String JUNGLE_FLOOR = "jungle_floor";
     static final String JUNGLE_TREES = "jungle_trees";
     static final String ROOT_TANGLE = "root_tangle";
-    static final String GLOWSHROOMS = "glowshrooms";
     static final String CAVE_VINES = "cave_vines";
     static final String SPORE_BLOSSOMS = "spore_blossoms";
     static final String WALL_VINES = "wall_vines";
@@ -126,7 +116,6 @@ public final class ModWorldgen
     static final String FOSSIL_DIAMONDS = "desert_fossil_diamonds";
     static final String RIB_CAGE = "rib_cage";
     static final String SAND_POCKET = "sand_pocket";
-    static final String SANDSTONE_SPELEOTHEMS = "sandstone_speleothems";
     static final String SAND_PATCH = "sand_patch";
     static final String BURIED_RELIC = "buried_relic";
     static final String DESERT_DUNGEON = "desert_dungeon";
@@ -134,12 +123,9 @@ public final class ModWorldgen
     static final String ANT_BURROW = "ant_burrow";
     static final String ANCIENT_LIBRARY = "ancient_library";
     static final String ANCIENT_OBSERVATORY = "ancient_observatory";
-    static final String PEARL_SAND_BLOB = "pearl_sand_blob";
     static final String SAND_BLOB = "reef_sand_blob";
-    static final String SANDSTONE_BLOB = "reef_sandstone_blob";
     static final String CALCITE_BLOB = "reef_calcite_blob";
     static final String PRISMARINE_BLOB = "reef_prismarine_blob";
-    static final String PRISMARINE_CRYSTAL_ORE = "prismarine_crystal_ore";
     static final String REEF_PATCHES = "reef_patches";
     static final String HANGING_CORAL = "hanging_coral";
     static final String REEF_CORALS = "reef_corals";
@@ -147,7 +133,6 @@ public final class ModWorldgen
     static final String REEF_CEILING_PATCHES = "reef_ceiling_patches";
     static final String REEF_GLOW_LICHEN = "reef_glow_lichen";
     static final String COBBLESTONE_ROCKS = "reef_cobblestone_rocks";
-    static final String PEARLSTONE_ROCKS = "reef_pearlstone_rocks";
     static final String REEF_GEODES = "reef_geodes";
     static final String REEF_SHRINES = "reef_shrines";
     static final String REEF_TEMPLES = "reef_temples";
@@ -162,7 +147,7 @@ public final class ModWorldgen
             VerticalAnchor.absolute(80));
     // no trees or plants on stalagmites
     private static final BlockPredicate FLOOR = BlockPredicate.allOf(
-            BlockPredicate.solid(), BlockPredicate.not(BlockPredicate.matchesTag(ModBlockTags.SPELEOTHEMS)));
+            BlockPredicate.solid(), BlockPredicate.not(BlockPredicate.matchesBlocks(Blocks.POINTED_DRIPSTONE)));
     private static final BlockPredicate CORAL_GROUND = BlockPredicate.allOf(
             BlockPredicate.solid(),
             BlockPredicate.not(BlockPredicate.matchesTag(BlockTags.CORAL_BLOCKS)),
@@ -178,7 +163,7 @@ public final class ModWorldgen
                 configuredKey(ICE_NET),
                 ModFeatures.NOISE_NET,
                 new NoiseNetFeature.Config(
-                        List.of(ModBlocks.THIN_ICE.defaultBlockState()),
+                        List.of(Blocks.ICE.defaultBlockState()),
                         Zone.ICE,
                         1 / 32F,
                         0.7F,
@@ -194,16 +179,6 @@ public final class ModWorldgen
                 pocket(Blocks.PACKED_ICE.defaultBlockState(), 33));
         FeatureUtils.register(
                 context, configuredKey(BLUE_ICE_POCKET), Feature.ORE, pocket(Blocks.BLUE_ICE.defaultBlockState(), 10));
-        FeatureUtils.register(
-                context,
-                configuredKey(ICICLES),
-                ModFeatures.SPELEOTHEM,
-                new SpeleothemFeature.Config(ModBlocks.ICICLE, 20, 6, UniformInt.of(1, 5), 0.65F, 0.3F));
-        FeatureUtils.register(
-                context,
-                configuredKey(FROST_CRYSTALS),
-                ModFeatures.ATTACHED_BLOCK,
-                new AttachedBlockFeature.Config(ModBlocks.FROST_CRYSTAL.defaultBlockState(), 24, 5));
         FeatureUtils.register(
                 context,
                 configuredKey(SNOW_PATCH),
@@ -232,31 +207,19 @@ public final class ModWorldgen
                 ModFeatures.DUNGEON,
                 new DungeonFeature.Config(
                         weighted(SimpleWeightedRandomList.<BlockState>builder()
-                                .add(ModBlocks.PERMAFROST_BRICKS.defaultBlockState(), 4)
+                                .add(Blocks.STONE_BRICKS.defaultBlockState(), 4)
                                 .add(Blocks.PACKED_ICE.defaultBlockState(), 1)),
                         weighted(SimpleWeightedRandomList.<BlockState>builder()
-                                .add(ModBlocks.PERMAFROST_BRICKS.defaultBlockState(), 2)
-                                .add(ModBlocks.PERMAFROST.defaultBlockState(), 1)
+                                .add(Blocks.STONE_BRICKS.defaultBlockState(), 2)
+                                .add(Blocks.SNOW_BLOCK.defaultBlockState(), 1)
                                 .add(Blocks.PACKED_ICE.defaultBlockState(), 1)),
-                        ModBlocks.FROST_CHEST.defaultBlockState(),
+                        Blocks.CHEST.defaultBlockState(),
                         DungeonFeature.ICE_LOOT,
-                        List.of(ModEntities.FROZEN, EntityType.STRAY)));
+                        List.of(EntityType.ZOMBIE, EntityType.STRAY)));
         FeatureUtils.register(context, configuredKey(ICE_BUBBLE), ModFeatures.ICE_BUBBLE);
 
         FeatureUtils.register(context, configuredKey(GIANT_HIVE), ModFeatures.GIANT_HIVE);
         FeatureUtils.register(context, configuredKey(SPIDER_NEST), ModFeatures.SPIDER_NEST);
-        FeatureUtils.register(
-                context,
-                configuredKey(MUD_SPELEOTHEMS),
-                ModFeatures.SPELEOTHEM,
-                new SpeleothemFeature.Config(
-                        ModBlocks.POINTED_MUD,
-                        16,
-                        6,
-                        UniformInt.of(1, 4),
-                        0.55F,
-                        0.35F,
-                        Optional.of(Blocks.HANGING_ROOTS.defaultBlockState())));
         FeatureUtils.register(
                 context,
                 configuredKey(MUD_POOL),
@@ -314,17 +277,6 @@ public final class ModWorldgen
                                         PlacementUtils.inlinePlaced(vanilla.getOrThrow(TreeFeatures.MANGROVE)), 0.25F)),
                         PlacementUtils.inlinePlaced(vanilla.getOrThrow(TreeFeatures.JUNGLE_BUSH))));
         FeatureUtils.register(context, configuredKey(ROOT_TANGLE), ModFeatures.ROOT_TANGLE);
-        FeatureUtils.register(
-                context,
-                configuredKey(GLOWSHROOMS),
-                Feature.RANDOM_PATCH,
-                new RandomPatchConfiguration(
-                        24,
-                        5,
-                        2,
-                        PlacementUtils.onlyWhenEmpty(
-                                Feature.SIMPLE_BLOCK,
-                                new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.GLOWSHROOM)))));
         FeatureUtils.register(context, configuredKey(BEE_NEST), ModFeatures.BEE_NEST);
         // jungle wood roots about 2 blocks thick
         FeatureUtils.register(
@@ -376,19 +328,14 @@ public final class ModWorldgen
                                 .add(Blocks.MUD_BRICKS.defaultBlockState(), 2)
                                 .add(Blocks.PACKED_MUD.defaultBlockState(), 1)
                                 .add(Blocks.MOSS_BLOCK.defaultBlockState(), 1)),
-                        ModBlocks.JUNGLE_CHEST.defaultBlockState(),
+                        Blocks.CHEST.defaultBlockState(),
                         DungeonFeature.JUNGLE_LOOT,
-                        List.of(ModEntities.JUNGLE_SLIME)));
+                        List.of(EntityType.ZOMBIE, EntityType.SKELETON, EntityType.CAVE_SPIDER)));
         FeatureUtils.register(context, configuredKey(JUNGLE_SHAFT), ModFeatures.JUNGLE_SHAFT);
 
         FeatureUtils.register(context, configuredKey(RIB_CAGE), ModFeatures.RIB_CAGE);
         FeatureUtils.register(
                 context, configuredKey(SAND_POCKET), Feature.ORE, pocket(Blocks.SAND.defaultBlockState(), 40));
-        FeatureUtils.register(
-                context,
-                configuredKey(SANDSTONE_SPELEOTHEMS),
-                ModFeatures.SPELEOTHEM,
-                new SpeleothemFeature.Config(ModBlocks.POINTED_SANDSTONE, 16, 6, UniformInt.of(1, 4), 0.55F, 0.35F));
         FeatureUtils.register(
                 context,
                 configuredKey(SAND_PATCH),
@@ -398,9 +345,7 @@ public final class ModWorldgen
                         BlockStateProvider.simple(Blocks.SAND),
                         PlacementUtils.inlinePlaced(
                                 Feature.SIMPLE_BLOCK,
-                                new SimpleBlockConfiguration(weighted(SimpleWeightedRandomList.<BlockState>builder()
-                                        .add(Blocks.DEAD_BUSH.defaultBlockState(), 3)
-                                        .add(ModBlocks.ANTHILL.defaultBlockState(), 2)))),
+                                new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.DEAD_BUSH))),
                         CaveSurface.FLOOR,
                         UniformInt.of(1, 2),
                         0.0F,
@@ -422,9 +367,9 @@ public final class ModWorldgen
                         weighted(SimpleWeightedRandomList.<BlockState>builder()
                                 .add(Blocks.SMOOTH_SANDSTONE.defaultBlockState(), 3)
                                 .add(Blocks.CUT_SANDSTONE.defaultBlockState(), 1)),
-                        ModBlocks.DESERT_CHEST.defaultBlockState(),
+                        Blocks.CHEST.defaultBlockState(),
                         DungeonFeature.DESERT_LOOT,
-                        List.of(EntityType.HUSK, ModEntities.MUMMY_SKELETON)));
+                        List.of(EntityType.HUSK, EntityType.SKELETON)));
         FeatureUtils.register(context, configuredKey(PRISMARINE_GROTTO), ModFeatures.PRISMARINE_GROTTO);
         FeatureUtils.register(context, configuredKey(ANT_BURROW), ModFeatures.ANT_BURROW);
         FeatureUtils.register(
@@ -434,7 +379,6 @@ public final class ModWorldgen
                 new AncientRuinFeature.Config(
                         List.of(ModIds.id("ancient_library")),
                         AncientRuinFeature.LIBRARY,
-                        AncientRuinFeature.LIBRARY_HIDDEN,
                         true,
                         LIBRARY_SPACING_CHUNKS));
         FeatureUtils.register(
@@ -444,22 +388,14 @@ public final class ModWorldgen
                 new AncientRuinFeature.Config(
                         List.of(ModIds.id("ancient_observatory")),
                         AncientRuinFeature.OBSERVATORY,
-                        AncientRuinFeature.OBSERVATORY_HIDDEN,
                         false,
                         OBSERVATORY_SPACING_CHUNKS));
 
         FeatureUtils.register(
                 context,
-                configuredKey(PEARL_SAND_BLOB),
-                ModFeatures.SUPPORTED_BLOB,
-                new SupportedBlobFeature.Config(ModBlocks.PEARL_SAND.defaultBlockState(), UniformInt.of(2, 4)));
-        FeatureUtils.register(
-                context,
                 configuredKey(SAND_BLOB),
                 ModFeatures.SUPPORTED_BLOB,
                 new SupportedBlobFeature.Config(Blocks.SAND.defaultBlockState(), UniformInt.of(2, 3)));
-        FeatureUtils.register(
-                context, configuredKey(SANDSTONE_BLOB), Feature.ORE, pocket(Blocks.SANDSTONE.defaultBlockState(), 40));
         FeatureUtils.register(
                 context, configuredKey(CALCITE_BLOB), Feature.ORE, pocket(Blocks.CALCITE.defaultBlockState(), 33));
         FeatureUtils.register(
@@ -473,9 +409,8 @@ public final class ModWorldgen
                 ModFeatures.WATER_COAT,
                 new WaterCoatFeature.Config(
                         weighted(SimpleWeightedRandomList.<BlockState>builder()
-                                .add(ModBlocks.PEARL_SAND.defaultBlockState(), 3)
                                 .add(Blocks.SANDSTONE.defaultBlockState(), 3)
-                                .add(Blocks.SAND.defaultBlockState(), 2)
+                                .add(Blocks.SAND.defaultBlockState(), 5)
                                 .add(Blocks.PRISMARINE.defaultBlockState(), 1)
                                 .add(Blocks.CALCITE.defaultBlockState(), 1)
                                 .add(Blocks.MOSS_BLOCK.defaultBlockState(), 1)
@@ -488,11 +423,6 @@ public final class ModWorldgen
                                 .add(Blocks.HORN_CORAL_BLOCK.defaultBlockState(), 2)),
                         UniformInt.of(3, 6)));
         FeatureUtils.register(context, configuredKey(HANGING_CORAL), ModFeatures.HANGING_CORAL);
-        FeatureUtils.register(
-                context,
-                configuredKey(PRISMARINE_CRYSTAL_ORE),
-                Feature.ORE,
-                pocket(ModBlocks.PRISMARINE_CRYSTAL_ORE.defaultBlockState(), 8));
         FeatureUtils.register(
                 context,
                 configuredKey(REEF_CARPET),
@@ -524,18 +454,13 @@ public final class ModWorldgen
                         .add(Blocks.COBBLESTONE.defaultBlockState(), 5)
                         .add(Blocks.MOSSY_COBBLESTONE.defaultBlockState(), 4)
                         .add(Blocks.MOSS_BLOCK.defaultBlockState(), 2))));
-        FeatureUtils.register(
-                context,
-                configuredKey(PEARLSTONE_ROCKS),
-                ModFeatures.ROCK_FORMATION,
-                new RockFormationFeature.Config(pearlstoneRock()));
         FeatureUtils.register(context, configuredKey(REEF_GEODES), ModFeatures.REEF_GEODE);
 
-        List<ResourceLocation> frames = List.of(ModIds.id("pearlstone_shrine"));
+        List<ResourceLocation> frames = List.of(ModIds.id("prismarine_shrine"));
         BlockStateProvider sponge = BlockStateProvider.simple(Blocks.WET_SPONGE);
-        BlockStateProvider gold = depot(Blocks.GOLD_BLOCK, Blocks.RAW_GOLD_BLOCK, OreKind.GOLD);
-        BlockStateProvider emerald = depot(Blocks.EMERALD_BLOCK, null, OreKind.EMERALD);
-        BlockStateProvider lapis = depot(Blocks.LAPIS_BLOCK, null, OreKind.LAPIS);
+        BlockStateProvider gold = depot(Blocks.GOLD_BLOCK, Blocks.RAW_GOLD_BLOCK, Blocks.GOLD_ORE);
+        BlockStateProvider emerald = depot(Blocks.EMERALD_BLOCK, null, Blocks.EMERALD_ORE);
+        BlockStateProvider lapis = depot(Blocks.LAPIS_BLOCK, null, Blocks.LAPIS_ORE);
         List<BlockStateProvider> piles = List.of(sponge, gold, emerald, lapis);
         FeatureUtils.register(
                 context,
@@ -548,15 +473,15 @@ public final class ModWorldgen
                 ModFeatures.REEF_TEMPLE,
                 new ReefTempleFeature.Config(
                         List.of(
-                                ModIds.id("pearlstone_temple_0"),
-                                ModIds.id("pearlstone_temple_1")),
+                                ModIds.id("prismarine_temple_0"),
+                                ModIds.id("prismarine_temple_1")),
                         piles,
                         0.5F));
         FeatureUtils.register(
                 context,
                 configuredKey(GRAND_REEF_TEMPLE),
                 ModFeatures.REEF_TEMPLE,
-                new ReefTempleFeature.Config(List.of(ModIds.id("pearlstone_temple_2")), piles, 0.0F));
+                new ReefTempleFeature.Config(List.of(ModIds.id("prismarine_temple_2")), piles, 0.0F));
         List<ResourceLocation> submarines = List.of(ModIds.id("lost_submarine"));
         FeatureUtils.register(
                 context,
@@ -572,11 +497,11 @@ public final class ModWorldgen
                         submarines, BuiltInLootTables.SHIPWRECK_TREASURE, BuiltInLootTables.SHIPWRECK_SUPPLY, true));
     }
 
-    private static BlockStateProvider depot(Block block, @Nullable Block raw, OreKind ore)
+    private static BlockStateProvider depot(Block block, @Nullable Block raw, Block ore)
     {
         SimpleWeightedRandomList.Builder<BlockState> pile = SimpleWeightedRandomList.<BlockState>builder()
                 .add(block.defaultBlockState(), 30)
-                .add(ModBlocks.ore(Host.PEARLSTONE, ore).defaultBlockState(), raw == null ? 70 : 35);
+                .add(ore.defaultBlockState(), raw == null ? 70 : 35);
         if (raw != null)
             pile.add(raw.defaultBlockState(), 35);
         return weighted(pile);
@@ -599,8 +524,6 @@ public final class ModWorldgen
                 rare(20, HeightRangePlacement.uniform(VerticalAnchor.absolute(-56), VerticalAnchor.absolute(0))));
         place(context, configured, PACKED_ICE_POCKET, scattered(8));
         place(context, configured, BLUE_ICE_POCKET, scattered(3));
-        place(context, configured, ICICLES, scattered(24));
-        place(context, configured, FROST_CRYSTALS, scattered(6));
         place(context, configured, SNOW_PATCH, floor(40));
         place(context, configured, ICE_DUNGEON, scattered(DUNGEON_ATTEMPTS));
         place(
@@ -619,12 +542,10 @@ public final class ModWorldgen
                 configured,
                 SPIDER_NEST,
                 rare(14, HeightRangePlacement.uniform(VerticalAnchor.absolute(-50), VerticalAnchor.absolute(40))));
-        place(context, configured, MUD_SPELEOTHEMS, scattered(20));
         place(context, configured, MUD_POOL, floor(10));
         place(context, configured, JUNGLE_FLOOR, floor(60));
         place(context, configured, JUNGLE_TREES, floor(40));
         place(context, configured, ROOT_TANGLE, ceiling(8));
-        place(context, configured, GLOWSHROOMS, floor(14));
         PlacementUtils.register(
                 context, placedKey(CAVE_VINES), configured.getOrThrow(CaveFeatures.CAVE_VINE), ceiling(60));
         PlacementUtils.register(
@@ -667,7 +588,6 @@ public final class ModWorldgen
                         RandomOffsetPlacement.vertical(ConstantInt.of(1)),
                         BiomeFilter.biome()));
         place(context, configured, SAND_POCKET, scattered(10));
-        place(context, configured, SANDSTONE_SPELEOTHEMS, scattered(20));
         place(context, configured, SAND_PATCH, floor(30));
         place(context, configured, BURIED_RELIC, floor(8));
         place(context, configured, DESERT_DUNGEON, scattered(DUNGEON_ATTEMPTS));
@@ -680,22 +600,10 @@ public final class ModWorldgen
         place(context, configured, ANCIENT_LIBRARY, List.of());
         place(context, configured, ANCIENT_OBSERVATORY, List.of());
 
-        place(context, configured, PEARL_SAND_BLOB, scattered(10));
         place(context, configured, SAND_BLOB, scattered(7));
-        place(context, configured, SANDSTONE_BLOB, scattered(8));
         place(context, configured, CALCITE_BLOB, scattered(5));
         place(context, configured, PRISMARINE_BLOB, scattered(4));
-        place(
-                context,
-                configured,
-                PRISMARINE_CRYSTAL_ORE,
-                List.of(
-                        CountPlacement.of(8),
-                        InSquarePlacement.spread(),
-                        HeightRangePlacement.uniform(VerticalAnchor.bottom(), VerticalAnchor.absolute(-35)),
-                        BiomeFilter.biome()));
         place(context, configured, COBBLESTONE_ROCKS, waterFloor(7));
-        place(context, configured, PEARLSTONE_ROCKS, waterFloor(4));
         place(context, configured, REEF_PATCHES, waterFloor(100));
         PlacementUtils.register(
                 context,
@@ -729,7 +637,7 @@ public final class ModWorldgen
                 ICE_BUBBLE,
                 ICE_DUNGEON);
         add(generation, GenerationStep.Decoration.UNDERGROUND_ORES, PACKED_ICE_POCKET, BLUE_ICE_POCKET);
-        add(generation, GenerationStep.Decoration.UNDERGROUND_DECORATION, ICICLES, FROST_CRYSTALS, SNOW_PATCH);
+        add(generation, GenerationStep.Decoration.UNDERGROUND_DECORATION, SNOW_PATCH);
     }
 
     public static void addUndergroundJungle(BiomeGenerationSettings.Builder generation)
@@ -743,7 +651,7 @@ public final class ModWorldgen
                 JUNGLE_DUNGEON,
                 // jungle shaft is last cuz it cuts through hives and nests
                 JUNGLE_SHAFT);
-        add(generation, GenerationStep.Decoration.UNDERGROUND_DECORATION, MUD_SPELEOTHEMS, MOSS_COAT);
+        add(generation, GenerationStep.Decoration.UNDERGROUND_DECORATION, MOSS_COAT);
         add(
                 generation,
                 GenerationStep.Decoration.VEGETAL_DECORATION,
@@ -752,7 +660,6 @@ public final class ModWorldgen
                 BIG_JUNGLE_TREES,
                 JUNGLE_TREES,
                 ROOT_TANGLE,
-                GLOWSHROOMS,
                 MOSS_CEILING,
                 CAVE_VINES,
                 SPORE_BLOSSOMS,
@@ -778,7 +685,6 @@ public final class ModWorldgen
         add(
                 generation,
                 GenerationStep.Decoration.UNDERGROUND_DECORATION,
-                SANDSTONE_SPELEOTHEMS,
                 SAND_PATCH,
                 BURIED_RELIC,
                 ANCIENT_LIBRARY,
@@ -799,17 +705,13 @@ public final class ModWorldgen
         add(
                 generation,
                 GenerationStep.Decoration.UNDERGROUND_ORES,
-                PEARL_SAND_BLOB,
                 SAND_BLOB,
-                SANDSTONE_BLOB,
                 CALCITE_BLOB,
-                PRISMARINE_BLOB,
-                PRISMARINE_CRYSTAL_ORE);
+                PRISMARINE_BLOB);
         add(
                 generation,
                 GenerationStep.Decoration.UNDERGROUND_DECORATION,
                 COBBLESTONE_ROCKS,
-                PEARLSTONE_ROCKS,
                 REEF_PATCHES,
                 REEF_CEILING_PATCHES,
                 HANGING_CORAL);
@@ -899,22 +801,6 @@ public final class ModWorldgen
     private static OreConfiguration pocket(BlockState state, int size)
     {
         return new OreConfiguration(new TagMatchTest(BlockTags.BASE_STONE_OVERWORLD), state, size);
-    }
-
-    private static WeightedStateProvider pearlstoneRock()
-    {
-        Host host = Host.PEARLSTONE;
-        return weighted(SimpleWeightedRandomList.<BlockState>builder()
-                .add(host.block().defaultBlockState(), 128)
-                .add(ModBlocks.ore(host, OreKind.DIAMOND).defaultBlockState(), 10)
-                .add(ModBlocks.ore(host, OreKind.EMERALD).defaultBlockState(), 10)
-                .add(ModBlocks.ore(host, OreKind.REDSTONE).defaultBlockState(), 12)
-                .add(ModBlocks.ore(host, OreKind.LAPIS).defaultBlockState(), 12)
-                .add(ModBlocks.ore(host, OreKind.GOLD).defaultBlockState(), 12)
-                .add(ModBlocks.ore(host, OreKind.IRON).defaultBlockState(), 10)
-                .add(ModBlocks.ore(host, OreKind.COPPER).defaultBlockState(), 10)
-                .add(ModBlocks.ore(host, OreKind.COAL).defaultBlockState(), 4)
-                .add(ModBlocks.PRISMARINE_CRYSTAL_ORE.defaultBlockState(), 12));
     }
 
     private static WeightedStateProvider weighted(SimpleWeightedRandomList.Builder<BlockState> list)

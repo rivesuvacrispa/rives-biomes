@@ -1,6 +1,5 @@
 package com.rivesuvacrispa.rivesundergroundbiomes.datagen;
 
-import com.rivesuvacrispa.rivesundergroundbiomes.ModEntities;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.Zone;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
@@ -60,7 +59,7 @@ public class BiomeProvider extends FabricDynamicRegistryProvider
 
     private static Biome undergroundDesert(BootstrapContext<Biome> context)
     {
-        MobSpawnSettings.Builder spawns = spawns(EntityType.HUSK, ModEntities.MUMMY_SKELETON, EntityType.SPIDER);
+        MobSpawnSettings.Builder spawns = spawns(EntityType.HUSK, EntityType.SKELETON, EntityType.SPIDER);
         BiomeGenerationSettings.Builder generation = generation(context);
         BiomeDefaultFeatures.addFossilDecoration(generation);
         globalOverworldGeneration(generation);
@@ -81,9 +80,8 @@ public class BiomeProvider extends FabricDynamicRegistryProvider
 
     private static Biome undergroundJungle(BootstrapContext<Biome> context)
     {
-        MobSpawnSettings.Builder spawns = spawns(EntityType.ZOMBIE, EntityType.SKELETON, ModEntities.JUNGLE_SPIDER);
+        MobSpawnSettings.Builder spawns = spawns(EntityType.ZOMBIE, EntityType.SKELETON, EntityType.SPIDER);
         spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(EntityType.ZOMBIE_VILLAGER, 5, 1, 1));
-        spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ModEntities.JUNGLE_SLIME, 50, 1, 3));
         BiomeGenerationSettings.Builder generation = generation(context);
         globalOverworldGeneration(generation);
         BiomeDefaultFeatures.addDefaultOres(generation);
@@ -103,7 +101,7 @@ public class BiomeProvider extends FabricDynamicRegistryProvider
 
     private static Biome iceCaves(BootstrapContext<Biome> context)
     {
-        MobSpawnSettings.Builder spawns = spawns(ModEntities.FROZEN, EntityType.STRAY, EntityType.SPIDER);
+        MobSpawnSettings.Builder spawns = spawns(EntityType.ZOMBIE, EntityType.STRAY, EntityType.SPIDER);
         BiomeGenerationSettings.Builder generation = generation(context);
         globalOverworldGeneration(generation);
         BiomeDefaultFeatures.addDefaultOres(generation);

@@ -1,6 +1,5 @@
 package com.rivesuvacrispa.rivesundergroundbiomes.world.feature;
 
-import com.rivesuvacrispa.rivesundergroundbiomes.ModBlocks;
 import com.rivesuvacrispa.rivesundergroundbiomes.util.McCompat;
 import com.rivesuvacrispa.rivesundergroundbiomes.util.ModIds;
 import net.minecraft.core.BlockPos;
@@ -20,7 +19,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.List;
 
 // if template has a jigsaw block named
-// rives_underground_biomes:treasure_pile
+// rives_underground_biomes_vplus:treasure_pile
 // its replaced with treasure pile
 public final class ReefTreasure
 {
@@ -79,7 +78,7 @@ public final class ReefTreasure
         Carving.set(
                 level,
                 pos,
-                ModBlocks.PRISMARINE_CHEST
+                Blocks.CHEST
                         .defaultBlockState()
                         .setValue(ChestBlock.FACING, Direction.Plane.HORIZONTAL.getRandomDirection(random))
                         .setValue(ChestBlock.WATERLOGGED, true));

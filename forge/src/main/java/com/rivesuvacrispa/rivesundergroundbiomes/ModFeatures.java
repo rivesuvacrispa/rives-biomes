@@ -3,7 +3,6 @@ package com.rivesuvacrispa.rivesundergroundbiomes;
 import com.rivesuvacrispa.rivesundergroundbiomes.util.ModIds;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.AncientRuinFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.AntBurrowFeature;
-import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.AttachedBlockFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.BeeNestFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.BuriedRelicFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.DungeonFeature;
@@ -23,7 +22,6 @@ import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.RibCageFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.RockFormationFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.RootTangleFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.RuinProcessor;
-import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.SpeleothemFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.SpiderNestFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.SunkenSubmarineFeature;
 import com.rivesuvacrispa.rivesundergroundbiomes.world.feature.SupportedBlobFeature;
@@ -37,8 +35,6 @@ import net.minecraftforge.registries.RegisterEvent;
 
 public final class ModFeatures
 {
-    public static SpeleothemFeature SPELEOTHEM;
-    public static AttachedBlockFeature ATTACHED_BLOCK;
     public static RootTangleFeature ROOT_TANGLE;
     public static BeeNestFeature BEE_NEST;
     public static GiantHiveFeature GIANT_HIVE;
@@ -70,8 +66,6 @@ public final class ModFeatures
 
     public static void registerFeatures(RegisterEvent.RegisterHelper<Feature<?>> helper)
     {
-        SPELEOTHEM = register(helper, "speleothem", new SpeleothemFeature());
-        ATTACHED_BLOCK = register(helper, "attached_block", new AttachedBlockFeature());
         ROOT_TANGLE = register(helper, "root_tangle", new RootTangleFeature());
         BEE_NEST = register(helper, "bee_nest", new BeeNestFeature());
         GIANT_HIVE = register(helper, "giant_hive", new GiantHiveFeature());
